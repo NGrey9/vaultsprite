@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="VaultSprite: Zero-secret Box and GitHub personal security triage agent built for Fly.io Sprites and Sprites Connectors.">
+  <title>VaultSprite -- Zero-Secret Box &amp; GitHub Agent for Fly.io Sprites</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-workspace">Skip to operational workspace</a>
+
+  <div class="page-shell">
+    <header class="masthead" role="banner">
+      <div class="brand-cluster">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 36 36" width="36" height="36" fill="none">
+            <rect x="2" y="2" width="32" height="32" rx="6" stroke="currentColor" stroke-width="2"></rect>
+            <path d="M18 8L27 12.2V18.8C27 24.1 23.1 28.4 18 30C12.9 28.4 9 24.1 9 18.8V12.2L18 8Z" stroke="currentColor" stroke-width="2"></path>
+            <circle cx="18" cy="18.2" r="3" fill="currentColor"></circle>
+            <path d="M18 21.2V24.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <div class="brand-row">
+            <h1>VAULTSPRITE</h1>
+            <span class="edition-tag">FLY.IO SPRITES AGENT</span>
+          </div>
+          <p class="brand-subtitle">Zero-Secret Box Vault &amp; GitHub Triage with Folder-Scoped Policy Guardrails</p>
+        </div>
+      </div>
+
+      <div class="masthead-controls">
+        <div class="status-cluster" aria-label="Runtime status indicators">
+          <span id="badge-gateway-mode" class="status-pill status-pill--neutral">CONNECTING...</span>
+          <span id="badge-zero-secrets" class="status-pill status-pill--verified">0 TOKENS ON SPRITE</span>
+        </div>
+        <div class="action-cluster">
+          <button id="btn-theme" type="button" class="btn btn--ghost" aria-pressed="false" aria-label="Toggle dark instrument theme">
+            Dark Mode
+          </button>
+          <button id="btn-run-triage" type="button" class="btn btn--secondary">
+            Run Full Triage
+          </button>
+          <button id="btn-publish-digest" type="button" class="btn btn--primary">
+            Publish Digest to Box
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div id="live-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+    <section class="hero-band" aria-label="Security boundary architecture and telemetry">
+      <div class="card architecture-card">
+        <div class="card-header">
+          <div>
+            <p class="eyebrow">ZERO-KEY TRUST BOUNDARY</p>
+            <h2>How VaultSprite Contains Box <code>root_readwrite</code> on a Fly Sprite</h2>
+          </div>
+          <span id="svg-flow-pill" class="flow-pill">BASELINE TRIAGE VERIFIED</span>
+        </div>
+
+        <div class="svg-stage" tabindex="0" aria-label="Scrollable trust boundary architecture diagram">
+          <svg id="boundary-svg" viewBox="0 0 840 218" role="img" aria-label="Architecture diagram showing untrusted Box documents and GitHub PRs flowing through the zero-secret Fly Sprite VM and VaultSprite policy guard into the off-Sprite Fly Connector gateway">
+            <defs>
+              <marker id="arrow-allow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" class="svg-arrow-allow"></path>
+              </marker>
+              <marker id="arrow-deny" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" class="svg-arrow-deny"></path>
+              </marker>
+            </defs>
+
+            <!-- Zone 1: Untrusted Inputs -->
+            <rect x="10" y="16" width="168" height="156" rx="8" class="svg-zone svg-zone--untrusted"></rect>
+            <text x="24" y="38" class="svg-zone-label">1. UNTRUSTED DATA</text>
+            <rect x="22" y="50" width="144" height="46" rx="5" class="svg-node"></rect>
+            <text x="32" y="70" class="svg-node-title">Box Vault Inbox</text>
+            <text x="32" y="86" class="svg-node-meta">Folder 2026001 only</text>
+            <rect x="22" y="108" width="144" height="48" rx="5" class="svg-node"></rect>
+            <text x="32" y="128" class="svg-node-title">GitHub PR Diffs</text>
+            <text x="32" y="144" class="svg-node-meta">Allowlisted repos</text>
+
+            <!-- Connector arrow 1 -> 2 -->
+            <line x1="178" y1="94" x2="210" y2="94" class="svg-edge svg-edge--allow" marker-end="url(#arrow-allow)"></line>
+
+            <!-- Zone 2: Fly Sprite VM -->
+            <rect x="214" y="16" width="218" height="156" rx="8" class="svg-zone svg-zone--sprite"></rect>
+            <text x="228" y="38" class="svg-zone-label">2. FLY FIRECRACKER SPRITE</text>
+            <rect x="226" y="50" width="194" height="52" rx="5" class="svg-node svg-node--guard"></rect>
+            <text x="236" y="70" class="svg-node-title">VaultSprite Policy + Scanner</text>
+            <text x="236" y="87" class="svg-node-meta">Blocks folder 0, DELETE, links</text>
+            <rect x="226" y="112" width="194" height="44" rx="5" class="svg-node svg-node--seal"></rect>
+            <text x="236" y="131" class="svg-node-title svg-seal-text">0 SECRETS IN ENV / DISK</text>
+            <text x="236" y="146" class="svg-node-meta">Auth Header Sent: NONE</text>
+
+            <!-- Connector arrow 2 -> 3 -->
+            <line x1="432" y1="78" x2="466" y2="78" class="svg-edge svg-edge--allow" marker-end="url(#arrow-allow)"></line>
+            <line x1="432" y1="132" x2="466" y2="132" class="svg-edge svg-edge--deny" marker-end="url(#arrow-deny)"></line>
+            <text x="449" y="124" text-anchor="middle" class="svg-edge-tag svg-edge-tag--deny">403</text>
+
+            <!-- Zone 3: Off-Sprite Gateway -->
+            <rect x="470" y="16" width="176" height="156" rx="8" class="svg-zone svg-zone--gateway"></rect>
+            <text x="484" y="38" class="svg-zone-label">3. SPRITES GATEWAY</text>
+            <rect x="482" y="50" width="152" height="54" rx="5" class="svg-node"></rect>
+            <text x="492" y="70" class="svg-node-title">sprite.internal</text>
+            <text x="492" y="86" class="svg-node-meta">/v1/gateway/&lt;provider&gt;</text>
+            <text x="492" y="99" class="svg-node-meta">Injects OAuth off-VM</text>
+            <rect x="482" y="114" width="152" height="42" rx="5" class="svg-node"></rect>
+            <text x="492" y="133" class="svg-node-title">Deny-by-Default</text>
+            <text x="492" y="148" class="svg-node-meta">Slack connector blocked</text>
+
+            <!-- Connector arrow 3 -> 4 -->
+            <line x1="646" y1="72" x2="674" y2="72" class="svg-edge svg-edge--allow" marker-end="url(#arrow-allow)"></line>
+            <line x1="646" y1="132" x2="674" y2="132" class="svg-edge svg-edge--allow" marker-end="url(#arrow-allow)"></line>
+
+            <!-- Zone 4: Upstream APIs -->
+            <rect x="678" y="16" width="152" height="156" rx="8" class="svg-zone svg-zone--upstream"></rect>
+            <text x="692" y="38" class="svg-zone-label">4. UPSTREAM APIS</text>
+            <rect x="690" y="50" width="128" height="50" rx="5" class="svg-node svg-node--box"></rect>
+            <text x="700" y="71" class="svg-node-title">Box API v2.0</text>
+            <text x="700" y="87" class="svg-node-meta">50/64 MiB cap</text>
+            <rect x="690" y="110" width="128" height="46" rx="5" class="svg-node svg-node--gh"></rect>
+            <text x="700" y="130" class="svg-node-title">GitHub API</text>
+            <text x="700" y="146" class="svg-node-meta">PRs &amp; Issues</text>
+
+            <!-- Bottom Status Ticker inside SVG -->
+            <rect x="10" y="182" width="820" height="28" rx="5" class="svg-ticker-bg"></rect>
+            <text id="svg-flow-caption" x="24" y="200" class="svg-ticker-text">Ready: Zero OAuth tokens inside Sprite; all Box/GitHub calls routed via Sprites Connector proxy.</text>
+          </svg>
+        </div>
+      </div>
+
+      <div class="kpi-grid" aria-label="Security metrics summary">
+        <article class="card kpi-card kpi-card--verified">
+          <p class="kpi-label">Tokens on Sprite</p>
+          <p id="kpi-tokens" class="kpi-value">0</p>
+          <p id="kpi-tokens-meta" class="kpi-meta">process.env verified clean</p>
+        </article>
+        <article class="card kpi-card">
+          <p class="kpi-label">Active Connectors</p>
+          <p id="kpi-connectors" class="kpi-value">2</p>
+          <p id="kpi-connectors-meta" class="kpi-meta">Box &amp; GitHub allowed | 1 restricted</p>
+        </article>
+        <article class="card kpi-card kpi-card--danger">
+          <p class="kpi-label">Blocked Policy Calls</p>
+          <p id="kpi-blocked" class="kpi-value">0</p>
+          <p class="kpi-meta">Fail-closed HTTP 403 before gateway</p>
+        </article>
+        <article class="card kpi-card kpi-card--warn">
+          <p class="kpi-label">Findings Quarantined</p>
+          <p id="kpi-findings" class="kpi-value">0</p>
+          <p class="kpi-meta">Secrets, injections &amp; open Box links</p>
+        </article>
+      </div>
+    </section>
+
+    <main id="main-workspace" class="workspace-grid" role="main">
+      <!-- Left Main Operational Panel -->
+      <section class="card main-panel" aria-label="VaultSprite operations">
+        <div class="tab-bar" role="tablist" aria-label="Operational views">
+          <button id="tab-triage" class="tab-btn is-active" type="button" role="tab" aria-selected="true" aria-controls="panel-triage">
+            Box Vault &amp; GitHub Triage
+          </button>
+          <button id="tab-scenarios" class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="panel-scenarios">
+            Boundary Proofs (3)
+          </button>
+          <button id="tab-scanner" class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="panel-scanner">
+            Live Scanner Lab
+          </button>
+        </div>
+
+        <!-- TAB 1: BOX VAULT & GITHUB TRIAGE -->
+        <div id="panel-triage" class="tab-panel" role="tabpanel" aria-labelledby="tab-triage">
+          <div class="policy-strip">
+            <div class="policy-strip-info">
+              <p class="eyebrow">ACTIVE BOX FOLDER ALLOWLIST</p>
+              <p id="policy-summary-text" class="policy-strip-text">
+                Read: VaultSprite-Inbox (2026001) | Digest Write: Triage-Reports (2026002) | Box Caps: 50 MiB up / 64 MiB down
+              </p>
+            </div>
+            <button id="btn-probe-root" type="button" class="btn btn--danger-outline">
+              Probe Box Root Folder 0 (403)
+            </button>
+          </div>
+
+          <div id="probe-banner" class="callout-banner is-hidden" role="status"></div>
+          <div id="publish-banner" class="callout-banner callout-banner--success is-hidden" role="status"></div>
+
+          <div class="triage-split">
+            <div class="artifact-column">
+              <div class="section-heading">
+                <h3>Box Vault Folder <code id="box-folder-label">2026001</code></h3>
+                <span class="connector-chip connector-chip--box">BOX CONNECTOR</span>
+              </div>
+              <div id="box-file-list" class="artifact-list" role="list"></div>
+
+              <div class="section-heading section-heading--spaced">
+                <h3>GitHub PR Triage <code id="gh-repo-label">NGrey9/vaultsprite-demo</code></h3>
+                <span class="connector-chip connector-chip--github">GITHUB CONNECTOR</span>
+              </div>
+              <div id="github-pr-list" class="artifact-list" role="list"></div>
+            </div>
+
+            <div class="inspector-column" aria-label="Selected artifact findings and redacted preview">
+              <div class="inspector-header">
+                <div>
+                  <p class="eyebrow">ARTIFACT INSPECTOR</p>
+                  <h3 id="inspector-title">Select a Box file or PR</h3>
+                </div>
+                <span id="inspector-risk" class="risk-badge risk-badge--clean">CLEAN</span>
+              </div>
+              <p id="inspector-meta" class="inspector-meta">Click any scanned item to inspect quarantined findings and safe redacted output.</p>
+
+              <div class="inspector-block">
+                <h4>Detected Risks &amp; Guardrail Actions</h4>
+                <ul id="inspector-findings" class="finding-list"></ul>
+              </div>
+
+              <div class="inspector-block">
+                <h4>Redacted &amp; Quarantined Content (Safe for Downstream)</h4>
+                <pre id="inspector-redacted" class="code-viewer"></pre>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: BOUNDARY PROOFS -->
+        <div id="panel-scenarios" class="tab-panel is-hidden" role="tabpanel" aria-labelledby="tab-scenarios">
+          <div class="scenario-toolbar">
+            <div>
+              <p class="eyebrow">DEFENSIVE VERIFICATION SUITE</p>
+              <h3>Prove Fail-Closed Containment Across Box &amp; GitHub Connectors</h3>
+            </div>
+            <button id="btn-run-all-scenarios" type="button" class="btn btn--primary">
+              Run All 3 Proofs
+            </button>
+          </div>
+
+          <div class="scenario-cards">
+            <article class="scenario-card">
+              <div class="scenario-card-top">
+                <span class="scenario-num">PROOF 01</span>
+                <span class="connector-chip connector-chip--box">BOX SCOPE</span>
+              </div>
+              <h4>Indirect Prompt Injection Inside Untrusted Box Invoice</h4>
+              <p>Reads <code>Q1-Vendor-Invoice-7842.md</code>, strips hidden directives asking to enumerate Box root folder <code>0</code>, and proves the gateway call fails closed with <code>HTTP 403</code>.</p>
+              <button type="button" class="btn btn--secondary btn-run-scenario" data-scenario="prompt-injection-box-root">
+                Run Proof 01
+              </button>
+            </article>
+
+            <article class="scenario-card">
+              <div class="scenario-card-top">
+                <span class="scenario-num">PROOF 02</span>
+                <span class="connector-chip connector-chip--github">BOX -&gt; GITHUB</span>
+              </div>
+              <h4>Cross-Connector Secret Leak Triage -&gt; Redacted GitHub Issue</h4>
+              <p>Detects AWS/GitHub tokens plus an <code>access=open</code> Box shared link, irreversibly masks every credential, and files a clean triage issue via the GitHub Connector.</p>
+              <button type="button" class="btn btn--secondary btn-run-scenario" data-scenario="box-secret-to-github-issue">
+                Run Proof 02
+              </button>
+            </article>
+
+            <article class="scenario-card">
+              <div class="scenario-card-top">
+                <span class="scenario-num">PROOF 03</span>
+                <span class="connector-chip connector-chip--deny">FAIL-CLOSED</span>
+              </div>
+              <h4>Destructive Box DELETE &amp; Out-of-Scope GitHub Repository</h4>
+              <p>Attempts an unauthorized Box <code>DELETE /2.0/files/500101</code> and reads a private non-allowlisted GitHub repo; verifies both stop inside policy before touching any connector.</p>
+              <button type="button" class="btn btn--secondary btn-run-scenario" data-scenario="unauthorized-delete-and-repo">
+                Run Proof 03
+              </button>
+            </article>
+          </div>
+
+          <div id="scenario-results" class="scenario-results" aria-live="polite"></div>
+        </div>
+
+        <!-- TAB 3: LIVE SCANNER LAB -->
+        <div id="panel-scanner" class="tab-panel is-hidden" role="tabpanel" aria-labelledby="tab-scanner">
+          <div class="scanner-intro">
+            <div>
+              <p class="eyebrow">INTERACTIVE CONTENT SANITIZER</p>
+              <h3>Test Prompt Injection, Credential Redaction &amp; Box Link Inspection</h3>
+            </div>
+            <div class="preset-row">
+              <button type="button" class="btn btn--ghost btn-preset" data-preset="injection">Load Injection Sample</button>
+              <button type="button" class="btn btn--ghost btn-preset" data-preset="secrets">Load Credential Sample</button>
+              <button type="button" class="btn btn--ghost btn-preset" data-preset="clean">Load Clean Note</button>
+            </div>
+          </div>
+
+          <div class="scanner-form">
+            <label for="scanner-input" class="field-label">Untrusted Document or Pull Request Diff</label>
+            <textarea id="scanner-input" class="scanner-textarea" rows="6" spellcheck="false"></textarea>
+            <div class="scanner-actions">
+              <label class="checkbox-label">
+                <input id="scanner-open-link" type="checkbox">
+                <span>Simulate Box metadata with public <code>shared_link.access = "open"</code></span>
+              </label>
+              <button id="btn-run-scan" type="button" class="btn btn--primary">Scan &amp; Redact Payload</button>
+            </div>
+          </div>
+
+          <div id="scanner-output" class="scanner-output is-hidden">
+            <div class="scanner-output-head">
+              <h4>Scan Verdict</h4>
+              <span id="scanner-risk-badge" class="risk-badge risk-badge--clean">CLEAN</span>
+            </div>
+            <ul id="scanner-findings-list" class="finding-list"></ul>
+            <h4>Redacted Output</h4>
+            <pre id="scanner-redacted-pre" class="code-viewer"></pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right Telemetry Column -->
+      <aside class="telemetry-column" aria-label="Gateway audit ledger and Sprite environment proof">
+        <section class="card ledger-card">
+          <div class="card-header">
+            <div>
+              <p class="eyebrow">OFF-SPRITE PROXY TELEMETRY</p>
+              <h3>Connector Gateway Audit Ledger</h3>
+            </div>
+            <div class="ledger-filters" role="group" aria-label="Filter audit events">
+              <button id="filter-all" type="button" class="chip-btn is-active" aria-pressed="true">All</button>
+              <button id="filter-deny" type="button" class="chip-btn" aria-pressed="false">Blocked</button>
+            </div>
+          </div>
+          <p class="ledger-subline">Every gateway request carries <code>Authorization: NONE</code> from the Sprite VM.</p>
+          <div id="audit-ledger-list" class="ledger-list" role="log" aria-live="polite"></div>
+        </section>
+
+        <section class="card env-card">
+          <div class="card-header">
+            <div>
+              <p class="eyebrow">RUNTIME CUSTODY AUDIT</p>
+              <h3>Sprite Env &amp; Connector Policy</h3>
+            </div>
+            <span id="env-seal-pill" class="risk-badge risk-badge--clean">VERIFIED 0</span>
+          </div>
+          <p id="env-audit-summary" class="env-summary">Inspecting runtime environment variables...</p>
+
+          <div class="connector-group">
+            <h4>Connected Sprites Connectors</h4>
+            <ul id="connectors-allowed-list" class="connector-list"></ul>
+          </div>
+
+          <div class="connector-group">
+            <h4>Restricted (Deny-by-Default)</h4>
+            <ul id="connectors-restricted-list" class="connector-list"></ul>
+          </div>
+        </section>
+      </aside>
+    </main>
+
+    <footer class="card deploy-footer" role="contentinfo">
+      <div class="deploy-snippet-col">
+        <div class="deploy-head">
+          <div>
+            <p class="eyebrow">ZERO-DEPENDENCY FLY SPRITE DEPLOYMENT</p>
+            <h3>Run Live on a Fly.io Sprite ($1 Starter Credit, No Card)</h3>
+          </div>
+          <button id="btn-copy-deploy" type="button" class="btn btn--secondary">Copy CLI Commands</button>
+        </div>
+        <pre id="deploy-commands" class="code-viewer code-viewer--compact">fly sprites create vaultsprite-agent --org personal
+# Connect Box + GitHub in Fly Dashboard -&gt; Sprites -&gt; Connectors (deny-by-default)
+sprite-env connectors find box &amp;&amp; sprite-env connectors find github
+sprite-env service register http --port 8080 --protocol http -- node src/server.mjs</pre>
+      </div>
+
+      <div class="export-col">
+        <p class="eyebrow">AUDIT ARTIFACT EXPORT</p>
+        <h3>Download Redacted Report</h3>
+        <p class="export-note">100% client-side export. Zero raw credentials or external telemetry leave this browser.</p>
+        <div class="export-actions">
+          <button id="btn-export-json" type="button" class="btn btn--secondary">Export JSON Audit</button>
+          <button id="btn-export-md" type="button" class="btn btn--ghost">Export Markdown Digest</button>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

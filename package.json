@@ -1,0 +1,15 @@
+{
+  "name": "vaultsprite",
+  "version": "1.0.0",
+  "description": "Zero-secret personal Box & GitHub security triage agent built for Fly.io Sprites and Sprites Connectors (Hack-mas 2026).",
+  "type": "module",
+  "main": "src/server.mjs",
+  "scripts": {
+    "start": "node src/server.mjs",
+    "test": "node --test test/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "license": "MIT"
+}
