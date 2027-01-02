@@ -1,5 +1,7 @@
 # VaultSprite -- Zero-Secret Box & GitHub Personal Agent for Fly.io Sprites
 
+> **Live Interactive Demo (GitHub Pages, Zero Backend Required):** https://ngrey9.github.io/vaultsprite/
+>
 > **Runtime:** Node.js >= 20 (`0` external npm dependencies, `0` external CDNs) | **Fly Connectors:** Box + GitHub (`0` tokens in `process.env`, `0` `Authorization` headers sent) | **Tests:** `22/22` `node --test` PASS | **License:** MIT
 
 **VaultSprite** is a zero-dependency personal security triage agent built for **Fly.io Sprites** and **Sprites Connectors** (Fly.io Hack-mas 2026 -- targeting the **Grand Prize** and the **Box Partner Prize**).
